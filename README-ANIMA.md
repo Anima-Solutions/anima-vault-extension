@@ -24,6 +24,7 @@ Cada linha alterada está marcada com `[anima]` (ou está listada aqui, no caso 
 |---|---|---|
 | `src/chrome-mv3/manifest.json` | `short_name`, `action.default_title` e a descrição do atalho com "Ânima Vault" | Nome do produto na barra do navegador (o `name` vem de `_locales`, aplicado no empacotamento) |
 | `src/firefox/manifest.json` | O mesmo, mais `browser_specific_settings.gecko.id` = `vault@animahub.ai` | Nome do produto; ID próprio no AMO, que não conflita com a extensão oficial |
+| `src/all/webAccessibleResources/quickaccess.html` | `<title>` = "Ânima Vault" | Nome do produto na janela do popup |
 | `webpack.common.config.js` | Copia `fonts/anima/*` do styleguide | Inter do Design System, empacotada na extensão (a CSP proíbe fontes externas) |
 
 ## Textos (i18n)
