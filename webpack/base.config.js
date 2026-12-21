@@ -20,6 +20,14 @@ const { browserPolyfillPlugin, babelRule, splitChunksConfig } = require('./commo
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
+// [anima] Bibliotecas publicadas minificadas: usa a build NÃO minificada da MESMA versão, publicada pelos
+// próprios autores no mesmo pacote (mesmo código, só legível). Exigência da Chrome Web Store. Ver README-ANIMA.md.
+const path = require('path');
+const animaReadableAliases = {
+  openpgp$: path.resolve(__dirname, '../node_modules/openpgp/dist/openpgp.mjs'),
+  papaparse$: path.resolve(__dirname, '../node_modules/papaparse/papaparse.js'),
+};
+
 module.exports = {
   mode: isDevelopment ? 'development' : 'production',
   devtool: isDevelopment ? 'inline-source-map' : false,
@@ -27,7 +35,15 @@ module.exports = {
   module: {
     rules: [babelRule],
   },
+  // [anima] Ver animaReadableAliases acima.
+  resolve: {
+    alias: animaReadableAliases,
+    // papaparse.js (build legível) tem um caminho só de Node (DuplexStreamStreamer, require('stream')) que nunca roda no navegador.
+    fallback: { stream: false },
+  },
   optimization: {
     splitChunks: splitChunksConfig,
+    // [anima] Sem minificação (Chrome Web Store: "código ofuscado"). Ver README-ANIMA.md.
+    minimize: false,
   },
 };

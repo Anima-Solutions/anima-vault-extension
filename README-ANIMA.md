@@ -25,6 +25,7 @@ Cada linha alterada está marcada com `[anima]` (ou está listada aqui, no caso 
 | `src/chrome-mv3/manifest.json` | `short_name`, `action.default_title` e a descrição do atalho com "Ânima Vault" | Nome do produto na barra do navegador (o `name` vem de `_locales`, aplicado no empacotamento) |
 | `src/firefox/manifest.json` | O mesmo, mais `browser_specific_settings.gecko.id` = `vault@animahub.ai` | Nome do produto; ID próprio no AMO, que não conflita com a extensão oficial |
 | `src/all/webAccessibleResources/quickaccess.html` | `<title>` = "Ânima Vault" | Nome do produto na janela do popup |
+| `webpack/base.config.js`, `webpack.mv3.config.js`, `webpack.mv2.config.js` | `minimize: false`; aliases de `openpgp` e `papaparse` para a build **não minificada da mesma versão** (publicada pelos autores no mesmo pacote) e `fallback: { stream: false }` (caminho só de Node do papaparse) | A Chrome Web Store recusou o pacote minificado como "código ofuscado". Nenhuma lógica muda: é o mesmo código, legível. O `jssha` só publica build minificada e fica como está (biblioteca de terceiros, MIT) |
 | `webpack.common.config.js` | Copia `fonts/anima/*` do styleguide | Inter do Design System, empacotada na extensão (a CSP proíbe fontes externas) |
 
 ## Textos (i18n)

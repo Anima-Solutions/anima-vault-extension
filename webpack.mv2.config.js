@@ -41,7 +41,8 @@ const buildBackgroundPageConfig = ({ manifestPath } = {}) => ({
     }),
   ],
   optimization: {
-    minimize: !isDevelopment,
+    // [anima] Sem minificação: a Chrome Web Store recusa código minificado como "ofuscado". Ver README-ANIMA.md.
+    minimize: false,
     minimizer: isDevelopment ? [] : [new TerserPlugin()],
   },
   resolve: {

@@ -22,7 +22,8 @@ const buildCommonConfigs = require('./webpack.common.config.js');
 const isDevelopment = process.env.NODE_ENV === "development";
 
 const sharedOptimization = {
-  minimize: !isDevelopment,
+  // [anima] Sem minificação: a Chrome Web Store recusa código minificado como "ofuscado". Ver README-ANIMA.md.
+  minimize: false,
   minimizer: isDevelopment ? [] : [new TerserPlugin()],
 };
 
